@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revienta y Gana</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Pantalla de inicio -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>🎈 Revienta y Gana 🎉</h1>
+      <p>¡Explota la emoción y gana a lo grande!</p>
+      <a href="#juego" class="btn-arcade">¡Jugar ahora!</a>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como-funciona" class="info">
+    <h2>🎯 ¿Cómo funciona?</h2>
+    <div class="steps">
+      <div class="step">🎈 <p>Elige tu globo</p></div>
+      <div class="step">💥 <p>Tienes 3 tiros</p></div>
+      <div class="step">🎁 <p>Descubre tu premio</p></div>
+      <div class="step">🎉 <p>¡Celebra y comparte!</p></div>
+    </div>
+  </section>
+
+  <!-- Premios -->
+  <section id="premios" class="premios">
+    <h2>🎁 Premios</h2>
+    <p>Cada globo es una oportunidad de ganar</p>
+    <div class="cards">
+      <div class="card">💸 Bonos</div>
+      <div class="card">🎉 Regalos sorpresa</div>
+      <div class="card">🏷️ Descuentos</div>
+    </div>
+  </section>
+
+  <!-- Redes sociales -->
+  <section id="social" class="social">
+    <h2>📲 Síguenos</h2>
+    <p>Únete a nuestra comunidad con el hashtag:</p>
+    <h3>#RevientaYGana</h3>
+    <a href="https://instagram.com/revienta_y_gana?igsh=cjBjazM2cDBqcXpv" target="_blank" class="btn-arcade">Instagram</a>
+  </section>
+
+  <!-- Zona de juego -->
+  <section id="juego" class="juego">
+    <h2>🧨 Zona de Juego</h2>
+    <p>Haz clic en un globo y descubre tu premio 🎈</p>
+    <div class="globos">
+      <div class="globo">🎈</div>
+      <div class="globo">🎈</div>
+      <div class="globo">🎈</div>
+    </div>
+    <div id="resultado"></div>
+  </section>
+
+  <!-- Contacto / Footer -->
+  <footer>
+    
+    <p>&copy; 2025 Revienta y Gana | Diseñado con 💜 estilo arcade</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const premios = [
+      "🎁 Descuento especial",
+      "💸 Bono sorpresa",
+      "🎉 Regalo exclusivo",
+      "😮 Intenta de nuevo",
+      "🏆 Premio mayor!"
+    ];
+
+    const globos = document.querySelectorAll(".globo");
+    const resultado = document.getElementById("resultado");
+
+    globos.forEach(globo => {
+      globo.addEventListener("click", () => {
+        // Animación de "reventar"
+        globo.textContent = "💥";
+        globo.style.transform = "scale(0)";
+        setTimeout(() => {
+          globo.style.display = "none";
+          // Mostrar premio aleatorio
+          const premio = premios[Math.floor(Math.random() * premios.length)];
+          resultado.innerHTML = `<h3>${premio}</h3>`;
+        }, 400);
+      });
+    });
+  </script>
+</body>
+</html>
